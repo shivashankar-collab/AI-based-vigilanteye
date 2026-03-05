@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safety Monitor</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div>
+          <h2>Recent Activities</h2>
+          <p class="muted">Date, time, and photo proof</p>
+        </div>
+        <div class="pill" id="activityCount">0</div>
+      </div>
+      <button id="clearActivitiesBtn" class="btn btn-ghost">Clear List</button>
+      <div id="activityList" class="activity-list"></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <h1>Real-Time Safety Monitor</h1>
+          <p class="muted no-gap">Smart monitoring for weapon and violence events</p>
+        </div>
+        <div class="topbar-right">
+          <div id="statusBadge" class="badge idle">Idle</div>
+          <div id="liveMeta" class="mini-chip">Waiting for stream</div>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Monitoring Time</p>
+          <p id="monitoringTime" class="stat-value">00:00</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Total Alerts</p>
+          <p id="totalAlerts" class="stat-value">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Last Detection</p>
+          <p id="lastDetection" class="stat-value small">None</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Backend</p>
+          <p id="backendStatus" class="stat-value small">Checking...</p>
+        </article>
+      </section>
+
+      <section class="camera-card">
+        <div class="camera-stack">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+        </div>
+        <canvas id="canvas" class="hidden"></canvas>
+      </section>
+
+      <section class="controls">
+        <button id="startBtn" class="btn btn-start">Start Monitoring</button>
+        <button id="stopBtn" class="btn btn-stop" disabled>Stop Monitoring</button>
+        <div class="mini-chip" id="lastEventChip">No alerts yet</div>
+      </section>
+
+      <section class="hint">
+        <p>Keep this page open while monitoring. Alerts are logged in the sidebar.</p>
+      </section>
+
+      <section class="upload-card">
+        <h2>Analyze Uploaded Video (Violence)</h2>
+        <p class="muted">Upload a video. Results are shown after complete analysis.</p>
+        <div class="upload-row">
+          <input id="videoFileInput" type="file" accept="video/*" />
+          <select id="videoStrictnessSelect">
+            <option value="high_recall">High Recall (fight-friendly)</option>
+            <option value="balanced" selected>Balanced</option>
+            <option value="high_precision">High Precision (strict)</option>
+          </select>
+          <button id="analyzeVideoBtn" class="btn btn-upload">Analyze Video</button>
+        </div>
+        <p id="videoAnalyzeStatus" class="muted"></p>
+        <p id="videoAnalyzeDebug" class="muted"></p>
+        <div id="videoResults" class="video-results"></div>
+      </section>
+
+      <section class="upload-card">
+        <h2>Activity Controls</h2>
+        <div class="upload-row">
+          <input id="activityFilterInput" type="text" placeholder="Filter alerts by keyword..." />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
